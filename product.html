@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h2>My Store</h2>
+</header>
+
+<div class="page" id="productDetails">
+  <!-- product details yaha load honge -->
+</div>
+
+<script>
+  // URL se product id lena
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+
+  // product data (abhi static)
+  const products = {
+    1: {
+      name: "T Shirt 1",
+      price: "₹499",
+      desc: "Cotton T Shirt, Regular Fit"
+    },
+    2: {
+      name: "T Shirt 2",
+      price: "₹599",
+      desc: "Premium Cotton, Slim Fit"
+    },
+    3: {
+      name: "T Shirt 3",
+      price: "₹699",
+      desc: "Oversized T Shirt"
+    }
+  };
+
+  const product = products[productId];
+
+  if (product) {
+    document.getElementById("productDetails").innerHTML = `
+      <h1>${product.name}</h1>
+      <p><b>Price:</b> ${product.price}</p>
+      <p>${product.desc}</p>
+
+      <button>Add to Cart</button>
+    `;
+  } else {
+    document.getElementById("productDetails").innerHTML =
+      "<h2>Product not found</h2>";
+  }
+</script>
+
+</body>
+</html>
